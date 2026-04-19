@@ -9,15 +9,23 @@ if (!supabaseUrl || !supabaseKey) {
   console.error(
     '❌ SUPABASE ERROR: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are missing from environment variables.'
   )
-  // Fallback to null to prevent initialization crash
+  // Robust mock to prevent chaining crashes (e.g., .select().not().not())
+  const mockChain = {
+    select: () => mockChain,
+    not: () => mockChain,
+    eq: () => mockChain,
+    limit: () => mockChain,
+    order: () => mockChain,
+    on: () => mockChain,
+    subscribe: () => mockChain,
+    single: () => Promise.resolve({ data: null, error: { message: 'Supabase not configured' } }),
+    then: (resolve) => resolve({ data: [], error: { message: 'Supabase not configured' } }),
+  };
+
   supabaseInstance = {
-    from: () => ({
-      select: () => ({ not: () => [] }),
-      insert: () => ({ error: { message: 'Supabase not configured' } }),
-      on: () => ({ subscribe: () => ({}) })
-    }),
-    channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
-    removeChannel: () => {}
+    from: () => mockChain,
+    channel: () => mockChain,
+    removeChannel: () => {},
   };
 } else {
   supabaseInstance = createClient(supabaseUrl, supabaseKey)
