@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="dropGrad" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#d32f2f"/>
+      <stop offset="100%" stop-color="#7f0000"/>
+    </radialGradient>
+  </defs>
+  <!-- Blood drop shape -->
+  <path d="M50 8 C50 8, 20 45, 20 62 C20 79 34 93 50 93 C66 93 80 79 80 62 C80 45 50 8 50 8 Z" fill="url(#dropGrad)"/>
+  <!-- Shine highlight -->
+  <ellipse cx="40" cy="50" rx="7" ry="12" fill="rgba(255,255,255,0.2)" transform="rotate(-20 40 50)"/>
+</svg>
