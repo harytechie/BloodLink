@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Toast from '../components/Toast'
 
@@ -18,6 +18,10 @@ export default function LoginPage() {
   const [errors, setErrors] = useState({})
   const [loginError, setLoginError] = useState('')
   const [toast, setToast] = useState(false)
+  
+  useEffect(() => {
+    localStorage.removeItem('userRole')
+  }, [])
 
   const validate = () => {
     const errs = {}
@@ -35,6 +39,7 @@ export default function LoginPage() {
 
     const cred = CREDENTIALS[role]
     if (email === cred.email && password === cred.password) {
+      localStorage.setItem('userRole', role)
       setToast(true)
       setTimeout(() => navigate('/map'), 1500)
     } else {
@@ -104,11 +109,10 @@ export default function LoginPage() {
                   key={tab}
                   type="button"
                   onClick={() => setRole(tab)}
-                  className={`flex-1 py-3 font-bold tracking-wide uppercase text-sm transition-all duration-200 rounded-md ${
-                    role === tab
-                      ? 'bg-surface-bright text-primary shadow-sm'
-                      : 'text-on-surface-variant hover:text-on-surface'
-                  }`}
+                  className={`flex-1 py-3 font-bold tracking-wide uppercase text-sm transition-all duration-200 rounded-md ${role === tab
+                    ? 'bg-surface-bright text-primary shadow-sm'
+                    : 'text-on-surface-variant hover:text-on-surface'
+                    }`}
                 >
                   {tab}
                 </button>

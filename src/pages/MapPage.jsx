@@ -157,7 +157,10 @@ export default function MapPage() {
           <Link className="text-on-surface-variant hover:text-red-700 transition-colors" to="/">Find Donors</Link>
           <Link className="text-on-surface-variant hover:text-red-700 transition-colors" to="/emergency">Emergency</Link>
           <Link className="text-on-surface-variant hover:text-red-700 transition-colors" to="/register">Register</Link>
-          <Link className="text-red-900 border-b-2 border-red-900" to="/map">Map</Link>
+          <Link className="text-on-surface-variant hover:text-red-700 transition-colors" to="/map">Map</Link>
+          {localStorage.getItem('userRole') === 'Admin' && (
+            <Link className="text-on-surface-variant hover:text-red-700 transition-colors" to="/blood-demand">Blood Demand</Link>
+          )}
         </nav>
         <div className="flex items-center gap-4">
           <button onClick={fetchDonors} title="Refresh donors" className="p-2 rounded-full hover:bg-surface-container-high transition-all">

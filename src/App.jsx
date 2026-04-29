@@ -4,6 +4,7 @@ import MapPage from './pages/MapPage'
 import EmergencyPage from './pages/EmergencyPage'
 import RegisterPage from './pages/RegisterPage'
 import LoginPage from './pages/LoginPage'
+import BloodDemandPage from './pages/BloodDemandPage'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/emergency" element={<EmergencyPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/blood-demand" element={<BloodDemandPage />} />
       </Routes>
     </BrowserRouter>
   )
